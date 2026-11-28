@@ -157,8 +157,12 @@ export const LLM_MODEL = process.env.LLM_MODEL || "openai/gpt-oss-120b";
 // NOTE: the writer appends "/v1/chat/completions", so the base must be the
 // parent of that path — "https://api.groq.com/openai", NOT ".../openai/v1"
 // (a base already ending in /v1 would double it to /v1/v1 and 404).
-// For the Sprites gateway: LLM_BASE_URL =
-// https://api.sprites.dev/v1/gateway/groq/<connection_id>/openai
+// For the Sprites gateway (Custom API connector "groq"): the gateway
+// appends the path after the connection ID to the connector's base URL,
+// so LLM_BASE_URL is the gateway URL WITHOUT any /openai suffix:
+// https://api.sprites.dev/v1/gateway/custom_api/<connection_id>
+// (with /openai appended, Groq sees /openai/openai/v1/... and 404s —
+// verified live 28 Nov: shape B works, shape A returns unknown_url).
 export const LLM_BASE_URL =
   (process.env.LLM_BASE_URL || "https://api.groq.com/openai").replace(/\/+$/, "");
 

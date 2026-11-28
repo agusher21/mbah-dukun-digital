@@ -301,7 +301,11 @@ export async function llmFortune(question, target, now = new Date()) {
         },
       ],
       temperature: 0.9,
-      max_tokens: 220,
+      // 400 tokens: the lore-heavy system prompt makes 2-3 sentence
+      // fortunes longer; 220 cut them off mid-sentence live (28 Nov:
+      // "will tug at", "will guard"). A cut-off reply is rejected below
+      // and the caller falls back to the template engine.
+      max_tokens: 400,
     },
     20000,
     headers
@@ -309,6 +313,9 @@ export async function llmFortune(question, target, now = new Date()) {
   const text = data?.choices?.[0]?.message?.content?.trim?.();
   if (!text || text.length < 40 || text.length > 1200) return null;
   if (/as an ai|i cannot|i can't|i am not able/i.test(text)) return null;
+  // A fortune cut off mid-sentence (token cap hit) must never reach the
+  // board — reject it so the caller falls back to a complete template.
+  if (!/[.!?"'…]$/.test(text)) return null;
   return text.replace(/^["']|["']$/g, "").trim();
 }
 

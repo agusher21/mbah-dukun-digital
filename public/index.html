@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mbah Dukun Digital — The Fortune-Telling Sprite</title>
+<meta name="description" content="Ask Mbah Dukun Digital anything. An absurdly specific fortune, a date, and a public track record — the spirits keep receipts.">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="moon" aria-hidden="true">
+        <svg viewBox="0 0 120 120" width="72" height="72">
+          <circle cx="60" cy="60" r="52" fill="#f5c542"/>
+          <circle cx="78" cy="48" r="44" fill="#1b1033"/>
+          <circle cx="34" cy="34" r="2" fill="#f5c542"/>
+          <circle cx="92" cy="82" r="2" fill="#f5c542"/>
+          <circle cx="30" cy="86" r="1.6" fill="#f5c542"/>
+        </svg>
+      </div>
+      <h1>Mbah Dukun Digital</h1>
+      <p class="tagline">The fortune-telling Sprite. Ask anything — the spirits keep receipts.</p>
+      <p class="sub">Every fortune gets a date. When the day passes, the board says whether the spirits were right. No excuses, no disappearing acts.</p>
+    </header>
+
+    <section class="ask-card" aria-label="Ask Mbah">
+      <label for="question">Your question for Mbah</label>
+      <div class="ask-row">
+        <input id="question" type="text" maxlength="500" autocomplete="off"
+          placeholder="Will I find love? Will my code finally compile? Is my cat plotting something?">
+        <button id="ask-btn" type="button">Ask Mbah</button>
+      </div>
+      <p id="ask-error" class="error" role="alert" hidden></p>
+      <p class="hint">One question at a time. The spirits are old and easily confused.</p>
+    </section>
+
+    <section id="fortune-card" class="fortune-card" hidden aria-live="polite">
+      <p class="fortune-kicker">Mbah has spoken</p>
+      <p id="fortune-text" class="fortune-text"></p>
+      <dl class="fortune-meta">
+        <div><dt>Target date</dt><dd id="fortune-date"></dd></div>
+        <div><dt>Confidence</dt><dd>
+          <span id="fortune-confidence"></span>
+          <span id="fortune-confidence-source" class="source-badge"></span>
+        </dd></div>
+        <div><dt>Written by</dt><dd id="fortune-source"></dd></div>
+      </dl>
+      <div class="meter" aria-hidden="true"><div id="fortune-meter" class="meter-fill"></div></div>
+      <p id="fortune-recalled" class="recalled" hidden></p>
+    </section>
+
+    <section class="board" aria-label="Track record">
+      <h2>The Track Record</h2>
+      <p class="board-sub">Every fortune Mbah ever gave, scored in public. When a fortune's day arrives, you decide: did it come true?</p>
+      <div class="tally" id="tally">
+        <div class="tally-cell"><span class="tally-num" id="tally-total">0</span><span class="tally-label">fortunes told</span></div>
+        <div class="tally-cell"><span class="tally-num" id="tally-pending">0</span><span class="tally-label">still waiting</span></div>
+        <div class="tally-cell good"><span class="tally-num" id="tally-true">0</span><span class="tally-label">came true</span></div>
+        <div class="tally-cell bad"><span class="tally-num" id="tally-missed">0</span><span class="tally-label">missed</span></div>
+      </div>
+      <div id="board-list" class="board-list">
+        <p class="empty">No fortunes yet. Be the first to ask — the spirits are bored.</p>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <p>Built for <a href="https://fly.io/hacksgiving/">Fly.io Hacksgiving 2026</a>. Runs on a Fly.io Sprite. Fortunes are written by a local engine, or by a Groq model when connected. Confidence is either Jev-calibrated or the spirits' own — always labelled honestly.</p>
+      <p><a href="/healthz">/healthz</a> · <a href="/connected">/connected</a> · <a href="https://github.com/agusher21/mbah-dukun-digital">source code</a></p>
+    </footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

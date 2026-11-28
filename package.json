@@ -1,0 +1,1 @@
+{"description":"Mbah Dukun Digital — a Javanese dukun fortune-telling agent for Fly.io Hacksgiving 2026. Runs on a Fly.io Sprite.","engines":{"node":">=22"},"license":"MIT","name":"mbah-dukun-digital","private":true,"scripts":{"start":"node src/server.mjs","test":"node --test test/server.test.mjs"},"type":"module","version":"1.0.0"}

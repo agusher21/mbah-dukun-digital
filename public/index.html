@@ -8,6 +8,48 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <!-- The kuntilanak watches from the left — pure inline SVG + CSS, no
+       images. Decorative only: pointer-events none, hidden on narrow
+       screens so she can never cover the ask form. -->
+  <div class="kuntilanak" aria-hidden="true">
+    <div class="kunti-fog"></div>
+    <div class="kunti-embers"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+    <div class="kunti-wrap">
+      <svg class="kunti" viewBox="0 0 200 360" width="190" height="342">
+        <defs>
+          <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#efeaf6" stop-opacity="0.95"/>
+            <stop offset="0.7" stop-color="#ddd6ea" stop-opacity="0.55"/>
+            <stop offset="1" stop-color="#ddd6ea" stop-opacity="0"/>
+          </linearGradient>
+          <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ff2020" stop-opacity="0.85"/>
+            <stop offset="0.5" stop-color="#ff2020" stop-opacity="0.25"/>
+            <stop offset="1" stop-color="#ff2020" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <!-- long white dress, no feet — she hovers -->
+        <path d="M100 118 C80 118 66 126 62 140 C56 168 54 210 48 258 C45 286 40 312 34 340 C32 350 40 354 48 348 C60 340 66 344 76 348 C86 352 94 346 100 350 C106 346 114 352 124 348 C134 344 140 340 152 348 C160 354 168 350 166 340 C160 312 155 286 152 258 C146 210 144 168 138 140 C134 126 120 118 100 118 Z" fill="url(#dressGrad)"/>
+        <!-- thin pale arms hanging at her sides -->
+        <path d="M64 138 C58 170 56 200 54 226 C53 234 60 236 62 228 C66 200 68 170 72 146 Z" fill="#d8d2e2" opacity="0.85"/>
+        <path d="M136 138 C142 170 144 200 146 226 C147 234 140 236 138 228 C134 200 132 170 128 146 Z" fill="#d8d2e2" opacity="0.85"/>
+        <!-- hair: back mass + front strands, swaying -->
+        <g class="kunti-hair">
+          <path d="M100 6 C60 6 44 38 44 82 C44 130 40 190 34 240 C33 252 42 256 46 244 C52 210 56 170 58 140 L142 140 C144 170 148 210 154 244 C158 256 167 252 166 240 C160 190 156 130 156 82 C156 38 140 6 100 6 Z" fill="#0b0b14"/>
+          <path d="M78 30 C66 40 62 70 64 110 C65 140 62 170 58 195 C57 205 66 208 68 198 C72 170 74 140 74 110 C74 80 76 55 82 38 Z" fill="#0b0b14"/>
+          <path d="M122 30 C134 40 138 70 136 110 C135 140 138 170 142 195 C143 205 134 208 132 198 C128 170 126 140 126 110 C126 80 124 55 118 38 Z" fill="#0b0b14"/>
+        </g>
+        <!-- pale face sliver between the hair -->
+        <ellipse cx="100" cy="76" rx="24" ry="30" fill="#ddd6c9"/>
+        <!-- glowing red eyes: halo + two eyes, flickering as one group -->
+        <g class="kunti-eyes">
+          <ellipse cx="100" cy="76" rx="26" ry="9" fill="url(#eyeGlow)"/>
+          <ellipse class="kunti-eye" cx="89" cy="76" rx="4.6" ry="3.2" fill="#ff2020"/>
+          <ellipse class="kunti-eye" cx="111" cy="76" rx="4.6" ry="3.2" fill="#ff2020"/>
+        </g>
+      </svg>
+    </div>
+  </div>
   <main class="shell">
     <header class="hero">
       <div class="moon" aria-hidden="true">

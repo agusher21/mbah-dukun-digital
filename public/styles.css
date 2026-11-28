@@ -318,6 +318,126 @@ body.friday-kliwon .sacred-banner {
 
 .foot { color: var(--muted); font-size: 0.9rem; text-align: center; }
 
+/* ------------------------------------------------------------------ */
+/* The kuntilanak on the left — inline SVG + CSS only, no images.     */
+/* Fixed on the left edge, vertically centred, never clickable, and   */
+/* only shown when the viewport is wide enough to leave her room.     */
+/* ------------------------------------------------------------------ */
+.kuntilanak {
+  display: none;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 250px;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (min-width: 1180px) {
+  .kuntilanak { display: block; }
+}
+.kunti-wrap {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  margin-top: -171px; /* half of the 342px-tall figure */
+}
+.kunti {
+  display: block;
+  animation: kunti-float 6s ease-in-out infinite alternate;
+}
+@keyframes kunti-float {
+  from { transform: translateY(-8px); }
+  to { transform: translateY(9px); }
+}
+
+/* Hair sways slowly from the crown of her head. */
+.kunti-hair {
+  transform-box: fill-box;
+  transform-origin: 50% 0%;
+  animation: hair-sway 7s ease-in-out infinite alternate;
+}
+@keyframes hair-sway {
+  from { transform: rotate(-1.4deg); }
+  to { transform: rotate(1.6deg); }
+}
+
+/* Red eyes: bright glow, then dying out, then snapping back — an
+   irregular flicker, not a steady blink. Halo and eyes fade together. */
+.kunti-eye {
+  filter: drop-shadow(0 0 6px rgba(255, 30, 30, 0.95)) drop-shadow(0 0 16px rgba(255, 0, 0, 0.55));
+}
+.kunti-eyes {
+  animation: eye-flicker 7s steps(1, end) infinite;
+}
+@keyframes eye-flicker {
+  0%, 6% { opacity: 1; }
+  7%, 9% { opacity: 0.04; }
+  10%, 41% { opacity: 1; }
+  42%, 44% { opacity: 0.04; }
+  45%, 67% { opacity: 1; }
+  68%, 71% { opacity: 0.04; }
+  72%, 100% { opacity: 1; }
+}
+
+/* While a fortune is loading, her eyes flare: faster flicker, hotter glow. */
+body.kunti-alert .kunti-eyes { animation-duration: 1.6s; }
+body.kunti-alert .kunti-eye {
+  filter: drop-shadow(0 0 10px rgba(255, 30, 30, 1)) drop-shadow(0 0 28px rgba(255, 0, 0, 0.85));
+}
+/* On sacred nights her gaze burns brighter still. */
+body.sacred-night .kunti-eye {
+  filter: drop-shadow(0 0 9px rgba(255, 30, 30, 1)) drop-shadow(0 0 22px rgba(255, 0, 0, 0.75));
+}
+
+/* Ground fog drifting around her feet (she has none). */
+.kunti-fog {
+  position: absolute;
+  left: -30px;
+  bottom: 4%;
+  width: 320px;
+  height: 130px;
+  background:
+    radial-gradient(ellipse at 30% 70%, rgba(160, 150, 200, 0.28), transparent 65%),
+    radial-gradient(ellipse at 70% 80%, rgba(120, 110, 170, 0.22), transparent 60%);
+  filter: blur(6px);
+  animation: fog-drift 14s ease-in-out infinite alternate;
+}
+@keyframes fog-drift {
+  from { transform: translateX(-14px); opacity: 0.7; }
+  to { transform: translateX(16px); opacity: 1; }
+}
+
+/* Tiny embers / fireflies rising around her. */
+.kunti-embers span {
+  position: absolute;
+  bottom: 8%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff7a2a;
+  box-shadow: 0 0 8px 2px rgba(255, 122, 42, 0.7);
+  opacity: 0;
+  animation: ember-rise 9s linear infinite;
+}
+.kunti-embers span:nth-child(1) { left: 40px; animation-delay: 0s; }
+.kunti-embers span:nth-child(2) { left: 90px; animation-delay: 1.5s; animation-duration: 11s; }
+.kunti-embers span:nth-child(3) { left: 140px; animation-delay: 3s; width: 3px; height: 3px; }
+.kunti-embers span:nth-child(4) { left: 180px; animation-delay: 4.5s; animation-duration: 10s; }
+.kunti-embers span:nth-child(5) { left: 60px; animation-delay: 6s; width: 3px; height: 3px; }
+.kunti-embers span:nth-child(6) { left: 210px; animation-delay: 7.5s; animation-duration: 12s; }
+@keyframes ember-rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-190px) translateX(12px); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kunti, .kunti-hair, .kunti-eyes, .kunti-fog, .kunti-embers span {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 560px) {
   .ask-row { flex-direction: column; }
   .ask-row button { width: 100%; }

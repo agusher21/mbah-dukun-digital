@@ -28,6 +28,7 @@ import {
   pineconeRecall,
   pineconeStore,
   connectorStatus,
+  pasaranInfo,
 } from "./fortune.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -167,6 +168,7 @@ export async function createAppServer(options = {}) {
           service: "mbah-dukun-digital",
           runtime: process.env.SPRITE_NAME ? "sprite" : "local",
           connectors: connectorStatus(),
+          pasaran: pasaranInfo(new Date()),
           fortunes: tally,
         });
       }
@@ -209,9 +211,11 @@ export async function createAppServer(options = {}) {
         // Fortune text: Groq-first LLM when it answers, template otherwise.
         // The target date is picked once and shared by both paths, so the
         // weekday named in the fortune always matches the stored date.
-        const { fortune: templateText, target } = templateFortune(question);
+        // `now` is shared too, so both paths see the same sacred night.
+        const now = new Date();
+        const { fortune: templateText, target } = templateFortune(question, now);
         const targetDate = target.toISOString().slice(0, 10);
-        let fortuneText = await llmFortune(question, target);
+        let fortuneText = await llmFortune(question, target, now);
         let source = "llm";
         if (!fortuneText) {
           fortuneText = templateText;
@@ -236,6 +240,7 @@ export async function createAppServer(options = {}) {
         return sendJson(res, 201, {
           ...publicFortune(row),
           llm_model: source === "llm" ? LLM_MODEL : null,
+          pasaran: pasaranInfo(now),
           recalled,
         });
       }

@@ -40,6 +40,40 @@ function pick(arr) {
   return arr[Math.floor(Math.random() * arr.length)];
 }
 
+// --- Javanese pasaran (the 5-day week) ---
+// Anchor verified against live Javanese calendars: 1 January 2026 was
+// Kamis Pon (Thursday, Pon) — see https://wetonin.com/kalender-jawa/2026,
+// https://jawakalender.com/?tahun=2026 and
+// https://kalenderin.com/kalender-jawa/2026. Cross-checked against the
+// same sources: 3 Jan 2026 = Sabtu Kliwon, 23 Jan 2026 = Jumat Kliwon,
+// 27 Feb 2026 = Jumat Kliwon, 4 Dec 2026 = Jumat Kliwon. The 5-day cycle
+// (Legi, Pahing, Pon, Wage, Kliwon) reproduces every one of them.
+export const PASARAN = ["Legi", "Pahing", "Pon", "Wage", "Kliwon"];
+const PASARAN_ANCHOR_MS = Date.UTC(2026, 0, 1); // 2026-01-01 = Pon
+const PASARAN_ANCHOR_INDEX = 2; // "Pon" in PASARAN
+
+export function pasaranFor(date = new Date()) {
+  const d = date instanceof Date ? date : new Date(date);
+  const days = Math.floor(
+    (Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) - PASARAN_ANCHOR_MS) /
+      86_400_000
+  );
+  const index = (((PASARAN_ANCHOR_INDEX + days) % 5) + 5) % 5;
+  return PASARAN[index];
+}
+
+/**
+ * Sacred-night info for a date (UTC calendar day).
+ * sacred is true on any Kliwon day; fridayKliwon is the extra-spooky
+ * Jumat Kliwon — the sacred Friday, when the spirits are closest.
+ */
+export function pasaranInfo(date = new Date()) {
+  const d = date instanceof Date ? date : new Date(date);
+  const pasaran = pasaranFor(d);
+  const fridayKliwon = d.getUTCDay() === 5 && pasaran === "Kliwon";
+  return { pasaran, sacred: pasaran === "Kliwon", fridayKliwon };
+}
+
 const AMOUNTS = [
   "Rp 50,000", "Rp 137,000", "Rp 20,000", "exactly Rp 8,000",
   "three coins", "a single banknote, folded twice", "a coin from 1998",
@@ -76,6 +110,31 @@ const OMENS = [
   "a butterfly will follow you for exactly one street",
 ];
 
+// Indonesian spirit lore — every term is named in English with its gloss,
+// so the fortune stays readable to anyone. These slots feed both the
+// everyday templates and the darker Jumat Kliwon pool below.
+const SPIRITS = [
+  "a kuntilanak — the wailing woman ghost",
+  "a pocong — the hopping shrouded ghost",
+  "a tuyul — the mischievous child spirit who steals coins",
+  "a genderuwo — the towering forest spirit",
+  "a wewe gombel — the night spirit who lures children with sweets",
+  "Nyai Roro Kidul, Queen of the South Sea",
+];
+const SPIRIT_PLACES = [
+  "an old banyan tree at midnight",
+  "an abandoned house at the end of the lane",
+  "the south beach where the waves whisper",
+  "a haunted crossroads after midnight",
+  "a rice field at midnight",
+];
+const SPIRIT_OBJECTS = [
+  "a kris dagger — the wavy ceremonial blade",
+  "burning kemenyan — sacred incense",
+  "a sesajen — a small offering of flowers and rice",
+  "jasmine flowers for the ancestors",
+];
+
 const TEMPLATES = [
   (s) => `On ${s.weekday}, you will find ${s.amount} in ${s.place}. Do not spend it on snacks. The spirits are watching.`,
   (s) => `A ${s.person} will offer you ${s.object} on ${s.weekday}. Accept it. Refuse, and your Wi-Fi will die for seven days.`,
@@ -87,6 +146,29 @@ const TEMPLATES = [
   (s) => `A ${s.person} will tell you a secret on ${s.weekday}. Pretend you already knew. The secret is about ${s.object}.`,
   (s) => `On ${s.weekday}, your luck changes at noon. Before noon: ${s.mishap}. After noon: you find ${s.amount} in ${s.place}.`,
   (s) => `Do not buy anything on ${s.weekday}. Instead, look in ${s.place}. There you will find ${s.amount}, and also ${s.object}. The spirits provide.`,
+  (s) => `On ${s.weekday}, ${s.spirit} will appear at ${s.spiritPlace}. Leave ${s.spiritObject} and walk away slowly.`,
+  (s) => `${s.spirit} has marked ${s.weekday} for you. Bring ${s.spiritObject} to ${s.spiritPlace} — or do not go there at all.`,
+  (s) => `On ${s.weekday}, you will hear ${s.spirit} near ${s.spiritPlace}. Do not follow the sound. The spirits are watching.`,
+  (s) => `A ${s.spirit} will borrow ${s.amount} from you on ${s.weekday}. Say yes, and the spirits will owe you one.`,
+  (s) => `On ${s.weekday}, ${s.spirit} will test you at ${s.spiritPlace}. Pass, and your luck turns. Fail, and your Wi-Fi dies for seven days.`,
+];
+
+// Darker pool, used mostly on Jumat Kliwon — the sacred Friday.
+// Still funny and harmless: no harm ever befalls the asker, only
+// spooky encounters, lost Wi-Fi and borrowed coins.
+const DARK_TEMPLATES = [
+  (s) => `On ${s.weekday}, the night is sacred — Jumat Kliwon, the sacred Friday. ${s.spirit} is already waiting at ${s.spiritPlace}. Bring ${s.spiritObject}, and do not look back.`,
+  (s) => `Jumat Kliwon: ${s.spirit} will knock three times on ${s.weekday}. Answer with ${s.spiritObject} in your hand, or pretend you are asleep.`,
+  (s) => `The sea is listening on ${s.weekday}. Nyai Roro Kidul, Queen of the South Sea, has read your question — and she laughed. Bring ${s.spiritObject} to the south beach before midnight.`,
+  (s) => `On ${s.weekday}, a pocong — the hopping shrouded ghost — will follow you home from ${s.spiritPlace}. Walk fast. Do not count its hops.`,
+  (s) => `Jumat Kliwon turns ${s.weekday} dark: ${s.spirit} will trade you ${s.amount} for a secret. The spirits will remember what you say.`,
+];
+
+const DARK_VERDICTS = [
+  "The night is sacred. Do not argue with the spirits.",
+  "The smoke is thick tonight. The smoke is rarely wrong.",
+  "Mbah has seen it — and even Mbah locked the door.",
+  "Write it down before the candle burns out.",
 ];
 
 const VERDICTS = [
@@ -97,8 +179,9 @@ const VERDICTS = [
   "That is the fortune. No refunds, no exchanges.",
 ];
 
-export function templateFortune(question) {
+export function templateFortune(question, now = new Date()) {
   const target = pickTargetDate();
+  const info = pasaranInfo(now);
   const slots = {
     weekday: WEEKDAY[target.getDay()],
     amount: pick(AMOUNTS),
@@ -107,9 +190,16 @@ export function templateFortune(question) {
     object: pick(OBJECTS),
     mishap: pick(MISHAPS),
     omen: pick(OMENS),
+    spirit: pick(SPIRITS),
+    spiritPlace: pick(SPIRIT_PLACES),
+    spiritObject: pick(SPIRIT_OBJECTS),
   };
+  // On Jumat Kliwon — the sacred Friday — the fortunes lean darker.
+  const dark = info.fridayKliwon && Math.random() < 0.7;
+  const pool = dark ? DARK_TEMPLATES : TEMPLATES;
+  const verdicts = dark ? DARK_VERDICTS : VERDICTS;
   return {
-    fortune: `${pick(TEMPLATES)(slots)} ${pick(VERDICTS)}`,
+    fortune: `${pick(pool)(slots)} ${pick(verdicts)}`,
     target,
   };
 }
@@ -173,12 +263,21 @@ export const LLM_BASE_URL =
  * the credential). Returns null on any failure — the caller falls back
  * to the template engine.
  */
-export async function llmFortune(question, target) {
+export async function llmFortune(question, target, now = new Date()) {
   const dateLabel = formatDate(target);
   const headers = { "User-Agent": BROWSER_UA };
   if (process.env.LLM_API_KEY) {
     headers.Authorization = `Bearer ${process.env.LLM_API_KEY}`;
   }
+  // The night itself is part of the lore: on Kliwon nights the veil is
+  // thin, and on Jumat Kliwon — the sacred Friday — the spirits speak
+  // loudest and the fortune turns darker (still harmless).
+  const info = pasaranInfo(now);
+  const nightNote = info.fridayKliwon
+    ? " Tonight is Jumat Kliwon — the sacred Friday, when the spirits speak loudest. Make the fortune darker and more ominous, still harmless."
+    : info.sacred
+      ? " Tonight is a Kliwon night — the veil between worlds is thin, so the spirits whisper louder than usual."
+      : "";
   const data = await postJson(
     `${LLM_BASE_URL}/v1/chat/completions`,
     {
@@ -188,6 +287,9 @@ export async function llmFortune(question, target) {
           role: "system",
           content:
             "You are Mbah Dukun Digital, a Javanese shaman fortune-teller who speaks English. " +
+            "You consult the old spirits of Java: kuntilanak whispers, pocong hops, " +
+            "and Nyai Roro Kidul, Queen of the South Sea. Your incense is kemenyan, " +
+            "your offerings are sesajen, and your blade is a kris dagger. " +
             "Write ONE absurdly specific fortune for the user's question. It must be about the date " +
             "given below — name the weekday and the date in the text. Keep it to 2-3 sentences, " +
             "funny, characterful, harmless. No medical, legal, or financial advice. " +
@@ -195,7 +297,7 @@ export async function llmFortune(question, target) {
         },
         {
           role: "user",
-          content: `The fortune must be about ${dateLabel}. The question is: ${question}`,
+          content: `The fortune must be about ${dateLabel}. The question is: ${question}${nightNote}`,
         },
       ],
       temperature: 0.9,

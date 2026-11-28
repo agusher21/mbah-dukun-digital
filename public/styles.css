@@ -56,6 +56,125 @@ a { color: var(--gold); }
   color: var(--gold);
 }
 
+/* Sacred nights: on Kliwon the page darkens and the moon runs red. */
+.sacred-banner {
+  margin: 14px auto 0;
+  max-width: 560px;
+  padding: 10px 14px;
+  border: 1px solid #a31621;
+  border-radius: 10px;
+  background: #2a0a12;
+  color: #ffb4a2;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+body.sacred-night {
+  background: radial-gradient(1200px 600px at 50% -10%, #3d0a14 0%, #12040a 55%);
+}
+body.sacred-night .moon circle:first-child { fill: #b91c1c; }
+body.sacred-night .moon {
+  filter: drop-shadow(0 0 18px rgba(185, 28, 28, 0.8));
+}
+body.friday-kliwon .sacred-banner {
+  border-color: #e5383b;
+  box-shadow: 0 0 24px rgba(229, 56, 59, 0.35);
+}
+
+/* Incense ritual: CSS-only candle flame + rising smoke wisps. */
+.ask-tools {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.incense-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+.incense-btn:hover { border-color: var(--gold); color: var(--ink); }
+.incense-btn[aria-pressed="true"] { border-color: var(--gold); color: var(--gold); }
+
+.ritual {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg2);
+  overflow: hidden;
+}
+.ritual-label { margin: 0; color: var(--muted); font-size: 0.9rem; flex: 1; }
+.candle { position: relative; width: 26px; height: 52px; flex: none; }
+.candle .stick {
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  width: 10px;
+  height: 30px;
+  background: linear-gradient(90deg, #e8dcc3, #cbb98f);
+  border-radius: 3px 3px 0 0;
+}
+.candle .flame {
+  position: absolute;
+  bottom: 30px;
+  left: 6px;
+  width: 14px;
+  height: 20px;
+  background: radial-gradient(circle at 50% 75%, #fff7ae 0%, #f5c542 45%, #e07b39 80%);
+  border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%;
+  transform-origin: 50% 100%;
+  animation: flicker 0.9s ease-in-out infinite alternate;
+  box-shadow: 0 0 18px 6px rgba(245, 197, 66, 0.45);
+}
+@keyframes flicker {
+  from { transform: scale(1) skewX(-2deg); opacity: 0.92; }
+  to { transform: scale(1.12, 0.9) skewX(3deg); opacity: 1; }
+}
+.smoke {
+  position: relative;
+  width: 60px;
+  height: 52px;
+  flex: none;
+  overflow: hidden;
+}
+.smoke span {
+  position: absolute;
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: rgba(201, 184, 232, 0.35);
+  filter: blur(5px);
+  opacity: 0;
+  animation: smoke-rise 3s ease-in infinite;
+}
+.smoke span:nth-child(1) { left: 6px; animation-delay: 0s; }
+.smoke span:nth-child(2) { left: 24px; animation-delay: 1s; }
+.smoke span:nth-child(3) { left: 40px; animation-delay: 2s; }
+@keyframes smoke-rise {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  25% { opacity: 0.7; }
+  100% { transform: translate(8px, -52px) scale(1.8); opacity: 0; }
+}
+
+/* Candle glow: the fortune card flickers warm while it is lit. */
+.ask-card.lit, .fortune-card.lit {
+  animation: candle-glow 1.6s ease-in-out infinite alternate;
+}
+@keyframes candle-glow {
+  from { box-shadow: 0 0 12px rgba(245, 197, 66, 0.18); }
+  to { box-shadow: 0 0 30px rgba(245, 197, 66, 0.45); }
+}
+
 .ask-row { display: flex; gap: 10px; }
 .ask-row input {
   flex: 1;

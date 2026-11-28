@@ -8,6 +8,46 @@
   const askError = $("ask-error");
   const fortuneCard = $("fortune-card");
   const boardList = $("board-list");
+  const sacredBanner = $("sacred-banner");
+  const ritual = $("ritual");
+  const incenseBtn = $("incense-btn");
+  const askCard = document.querySelector(".ask-card");
+
+  // Manual incense toggle — the ritual also lights itself while asking.
+  let incenseLit = false;
+
+  function setRitual(on) {
+    ritual.hidden = !on;
+    ritual.setAttribute("aria-hidden", String(!on));
+    incenseBtn.setAttribute("aria-pressed", String(on));
+    incenseBtn.textContent = on ? "Put out the incense" : "Light the incense";
+  }
+
+  function applyPasaran(p) {
+    if (!p || typeof p.pasaran !== "string") return;
+    document.body.classList.toggle("sacred-night", Boolean(p.sacred));
+    document.body.classList.toggle("friday-kliwon", Boolean(p.fridayKliwon));
+    if (p.fridayKliwon) {
+      sacredBanner.hidden = false;
+      sacredBanner.textContent =
+        "Sacred Night: Jumat Kliwon — the sacred Friday. The spirits are closest tonight.";
+    } else if (p.sacred) {
+      sacredBanner.hidden = false;
+      sacredBanner.textContent = "Kliwon Night — the veil is thin tonight.";
+    } else {
+      sacredBanner.hidden = true;
+      sacredBanner.textContent = "";
+    }
+  }
+
+  async function loadPasaran() {
+    try {
+      const data = await api("/connected");
+      applyPasaran(data.pasaran);
+    } catch (e) {
+      // Non-fatal: the page works fine without the sacred-night theme.
+    }
+  }
 
   const STATUS_LABEL = { pending: "Waiting", terjadi: "Came true", meleset: "Missed" };
 
@@ -84,6 +124,7 @@
 
   function showFortune(f) {
     fortuneCard.hidden = false;
+    fortuneCard.classList.add("lit");
     $("fortune-text").textContent = f.fortune;
     $("fortune-date").textContent = niceDate(f.target_date);
     $("fortune-confidence").textContent = f.confidence + "%";
@@ -101,6 +142,7 @@
     } else {
       recalledEl.hidden = true;
     }
+    applyPasaran(f.pasaran);
     fortuneCard.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
 
@@ -114,6 +156,10 @@
     askError.hidden = true;
     askBtn.disabled = true;
     askBtn.textContent = "Consulting the spirits…";
+    // Light the incense while the fortune loads — pure ceremony, never
+    // blocks the request: any failure below still hides the ritual.
+    setRitual(true);
+    askCard.classList.add("lit");
     try {
       const f = await api("/api/ask", {
         method: "POST",
@@ -129,8 +175,15 @@
     } finally {
       askBtn.disabled = false;
       askBtn.textContent = "Ask Mbah";
+      askCard.classList.remove("lit");
+      setRitual(incenseLit);
     }
   }
+
+  incenseBtn.addEventListener("click", () => {
+    incenseLit = !incenseLit;
+    setRitual(incenseLit);
+  });
 
   askBtn.addEventListener("click", ask);
   questionInput.addEventListener("keydown", (e) => {
@@ -157,4 +210,5 @@
   });
 
   loadBoard();
+  loadPasaran();
 })();

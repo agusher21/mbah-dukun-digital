@@ -24,6 +24,17 @@ receipts — Mbah scores himself in public, no excuses.
   The label always says honestly which one is shown.
 - **The board:** pending / came true / missed, with a public tally. Voting
   opens once a fortune's day has arrived.
+- **Sacred nights:** the server computes the Javanese 5-day pasaran cycle
+  (Legi, Pahing, Pon, Wage, Kliwon — anchored to 1 Jan 2026 = Kamis Pon,
+  verified against live Javanese calendars). On Kliwon days the page turns
+  darker with a blood moon; on Jumat Kliwon — the sacred Friday — the
+  template fortunes lean darker and the LLM is told the spirits speak
+  loudest. `GET /connected` and `POST /api/ask` both report the current
+  `pasaran` (`{pasaran, sacred, fridayKliwon}`).
+- **Incense ritual:** asking lights the incense — a candle flickers and
+  kemenyan (sacred incense) smoke rises while the fortune loads. There is
+  also a "Light the incense" button to light it by hand. Cosmetic only;
+  it never blocks a question.
 
 ## Run it locally
 
@@ -40,7 +51,7 @@ Node 22+ required, zero npm dependencies. Data lives in `data/` (SQLite).
 | `PORT` | `8080` | HTTP port |
 | `HOST` | `0.0.0.0` | Bind address |
 | `MBAH_DATA_DIR` | `./data` | SQLite ledger location |
-| `LLM_BASE_URL` | `https://api.groq.com/openai/v1` | OpenAI-compatible chat completions base for the fortune writer. On a Sprite, point this at the Sprites gateway URL for the Groq Custom API connector. |
+| `LLM_BASE_URL` | `https://api.groq.com/openai` | OpenAI-compatible chat completions base for the fortune writer (the writer appends `/v1/chat/completions`). On a Sprite, point this at the Sprites gateway URL for the Groq Custom API connector — with NO `/openai` suffix, because the gateway appends the path to the connector's base URL. |
 | `LLM_MODEL` | `openai/gpt-oss-120b` | Model for the fortune writer |
 | `LLM_API_KEY` | _(unset)_ | Bearer token for the LLM endpoint. When unset, no `Authorization` header is sent — the Sprites gateway handles auth. |
 | `PINECONE_GATEWAY_URL` | _(unset)_ | Sprites gateway base for Pinecone recall/store (index `mbah-memory`). Optional; the local ledger always works without it. |

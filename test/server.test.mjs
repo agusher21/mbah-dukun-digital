@@ -48,6 +48,9 @@ test("healthz and connected", async (t) => {
   assert.equal(c.connectors.llm.configured, true); // Groq default base URL
   assert.equal(c.connectors.pinecone.configured, false);
   assert.equal(c.connectors.jev.configured, false);
+  assert.ok(["Legi", "Pahing", "Pon", "Wage", "Kliwon"].includes(c.pasaran.pasaran));
+  assert.equal(typeof c.pasaran.sacred, "boolean");
+  assert.equal(typeof c.pasaran.fridayKliwon, "boolean");
   assert.equal(c.fortunes.total, 0);
 });
 
@@ -65,6 +68,8 @@ test("ask returns a template fortune with no env set", async (t) => {
   assert.ok(f.confidence >= 41 && f.confidence <= 97);
   assert.ok(f.fortune.length > 40);
   assert.match(f.target_date, /^\d{4}-\d{2}-\d{2}$/);
+  assert.ok(["Legi", "Pahing", "Pon", "Wage", "Kliwon"].includes(f.pasaran.pasaran));
+  assert.equal(typeof f.pasaran.sacred, "boolean");
   const board = await (await fetch(`${base}/api/board`)).json();
   assert.equal(board.tally.total, 1);
   assert.equal(board.tally.pending, 1);

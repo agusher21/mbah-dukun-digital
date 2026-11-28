@@ -22,6 +22,7 @@
       <h1>Mbah Dukun Digital</h1>
       <p class="tagline">The fortune-telling Sprite. Ask anything — the spirits keep receipts.</p>
       <p class="sub">Every fortune gets a date. When the day passes, the board says whether the spirits were right. No excuses, no disappearing acts.</p>
+      <p id="sacred-banner" class="sacred-banner" hidden></p>
     </header>
 
     <section class="ask-card" aria-label="Ask Mbah">
@@ -32,7 +33,15 @@
         <button id="ask-btn" type="button">Ask Mbah</button>
       </div>
       <p id="ask-error" class="error" role="alert" hidden></p>
-      <p class="hint">One question at a time. The spirits are old and easily confused.</p>
+      <div class="ask-tools">
+        <button id="incense-btn" type="button" class="incense-btn" aria-pressed="false">Light the incense</button>
+        <p class="hint">One question at a time. The spirits are old and easily confused.</p>
+      </div>
+      <div id="ritual" class="ritual" hidden aria-hidden="true">
+        <div class="candle" aria-hidden="true"><div class="flame"></div><div class="stick"></div></div>
+        <div class="smoke" aria-hidden="true"><span></span><span></span><span></span></div>
+        <p class="ritual-label">Incense burning — kemenyan (sacred incense) smoke carries your question to the spirits.</p>
+      </div>
     </section>
 
     <section id="fortune-card" class="fortune-card" hidden aria-live="polite">

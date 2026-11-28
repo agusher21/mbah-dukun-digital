@@ -3,8 +3,8 @@
  *
  * Layer 0 (always works, zero keys): a local template generator.
  * Layer 1 (optional): a Groq-first, OpenAI-compatible chat completions
- *   endpoint behind LLM_BASE_URL (default https://api.groq.com/openai/v1)
- *   writes the fortune instead. LLM_MODEL defaults to openai/gpt-oss-120b.
+ *   endpoint behind LLM_BASE_URL (default https://api.groq.com/openai;
+ *   the writer appends /v1/chat/completions) writes the fortune instead.
  *   LLM_API_KEY is optional: when set it is sent as the Bearer token;
  *   when unset NO Authorization header is sent, because on the Sprite
  *   the request goes through the Sprites gateway, which handles auth.
@@ -154,8 +154,13 @@ const BROWSER_UA =
   "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36";
 
 export const LLM_MODEL = process.env.LLM_MODEL || "openai/gpt-oss-120b";
+// NOTE: the writer appends "/v1/chat/completions", so the base must be the
+// parent of that path — "https://api.groq.com/openai", NOT ".../openai/v1"
+// (a base already ending in /v1 would double it to /v1/v1 and 404).
+// For the Sprites gateway: LLM_BASE_URL =
+// https://api.sprites.dev/v1/gateway/groq/<connection_id>/openai
 export const LLM_BASE_URL =
-  (process.env.LLM_BASE_URL || "https://api.groq.com/openai/v1").replace(/\/+$/, "");
+  (process.env.LLM_BASE_URL || "https://api.groq.com/openai").replace(/\/+$/, "");
 
 /**
  * Optional Groq-first LLM writer. Base URL defaults to Groq's

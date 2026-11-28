@@ -321,94 +321,133 @@ body.friday-kliwon .sacred-banner {
 .foot { color: var(--muted); font-size: 0.9rem; text-align: center; }
 
 /* ------------------------------------------------------------------ */
-/* The kuntilanak on the left — inline SVG + CSS only, no images.     */
-/* Fixed on the left edge, vertically centred, never clickable, and   */
-/* only shown when the viewport is wide enough to leave her room.     */
+/* Bats crossing the night — inline SVG + CSS only, no images.        */
+/* Fixed layer across the whole page, never clickable, only shown     */
+/* when the viewport is wide enough to leave them room. Each bat      */
+/* flies its own path at its own pace and height, some left-to-right  */
+/* and some right-to-left, so they never move in lockstep.            */
 /* ------------------------------------------------------------------ */
-.kuntilanak {
+.bats {
   display: none;
   position: fixed;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 250px;
+  inset: 0;
   z-index: 0;
   pointer-events: none;
 }
 @media (min-width: 1180px) {
-  .kuntilanak { display: block; }
+  .bats { display: block; }
 }
-/* Room to be imposing: at very wide viewports she grows to 1.5x
-   (285px) and her container widens; in the 1180-1399px band she stays
-   at 210px so she never crowds the ask form. */
-@media (min-width: 1400px) {
-  .kuntilanak { width: 340px; }
-}
-.kunti-wrap {
+.bat-flight {
   position: absolute;
-  left: 14px;
-  top: 50%;
-  margin-top: -189px; /* half of the 378px-tall figure */
+  left: 0;
+  animation: bat-fly-ltr 20s linear infinite;
+  will-change: transform;
 }
-@media (min-width: 1400px) {
-  .kunti-wrap { margin-top: -256px; /* half of the 513px-tall figure */ }
+.bat-flight:nth-child(1) { top: 12%; animation-duration: 19s; animation-delay: -4s; }
+.bat-flight:nth-child(2) { top: 26%; animation-duration: 24s; animation-delay: -11s; animation-name: bat-fly-rtl; }
+.bat-flight:nth-child(3) { top: 7%; animation-duration: 16s; animation-delay: -8s; }
+.bat-flight:nth-child(4) { top: 34%; animation-duration: 22s; animation-delay: -17s; animation-name: bat-fly-rtl; }
+.bat-flight:nth-child(5) { top: 18%; animation-duration: 15s; animation-delay: -2s; }
+.bat-flight:nth-child(6) { top: 42%; animation-duration: 26s; animation-delay: -21s; animation-name: bat-fly-rtl; }
+@keyframes bat-fly-ltr {
+  from { transform: translateX(-12vw); }
+  to { transform: translateX(112vw); }
 }
-.kunti {
-  display: block;
-  width: 210px;
-  height: auto;
-  animation: kunti-float 6s ease-in-out infinite alternate;
-}
-@media (min-width: 1400px) {
-  .kunti { width: 285px; }
-}
-@keyframes kunti-float {
-  from { transform: translateY(-8px); }
-  to { transform: translateY(9px); }
+@keyframes bat-fly-rtl {
+  from { transform: translateX(112vw); }
+  to { transform: translateX(-12vw); }
 }
 
-/* Hair sways slowly from the crown of her head. */
-.kunti-hair {
-  transform-box: fill-box;
-  transform-origin: 50% 0%;
-  animation: hair-sway 7s ease-in-out infinite alternate;
-}
-@keyframes hair-sway {
-  from { transform: rotate(-1.4deg); }
-  to { transform: rotate(1.6deg); }
-}
-
-/* Red eyes: bright glow, then dying out, then snapping back — an
-   irregular flicker, not a steady blink. Halo and eyes fade together. */
-.kunti-eye {
-  filter: drop-shadow(0 0 6px rgba(255, 30, 30, 0.95)) drop-shadow(0 0 16px rgba(255, 0, 0, 0.55));
-}
-.kunti-eyes {
-  animation: eye-flicker 7s steps(1, end) infinite;
-}
-@keyframes eye-flicker {
-  0%, 6% { opacity: 1; }
-  7%, 9% { opacity: 0.04; }
-  10%, 41% { opacity: 1; }
-  42%, 44% { opacity: 0.04; }
-  45%, 67% { opacity: 1; }
-  68%, 71% { opacity: 0.04; }
-  72%, 100% { opacity: 1; }
+/* Bat size, bob, and wing-flap speed vary per bat. */
+.bat { display: block; }
+.bat-flight:nth-child(1) .bat { width: 46px; animation: bat-bob 3.1s ease-in-out infinite alternate; }
+.bat-flight:nth-child(2) .bat { width: 34px; animation: bat-bob 2.6s ease-in-out infinite alternate; }
+.bat-flight:nth-child(3) .bat { width: 28px; animation: bat-bob 3.8s ease-in-out infinite alternate; }
+.bat-flight:nth-child(4) .bat { width: 54px; animation: bat-bob 2.9s ease-in-out infinite alternate; }
+.bat-flight:nth-child(5) .bat { width: 38px; animation: bat-bob 3.4s ease-in-out infinite alternate; }
+.bat-flight:nth-child(6) .bat { width: 42px; animation: bat-bob 2.4s ease-in-out infinite alternate; }
+@keyframes bat-bob {
+  from { transform: translateY(-14px); }
+  to { transform: translateY(14px); }
 }
 
-/* While a fortune is loading, her eyes flare: faster flicker, hotter glow. */
-body.kunti-alert .kunti-eyes { animation-duration: 1.6s; }
-body.kunti-alert .kunti-eye {
-  filter: drop-shadow(0 0 10px rgba(255, 30, 30, 1)) drop-shadow(0 0 28px rgba(255, 0, 0, 0.85));
+/* Wings flap fast around the shoulder joint (the body's edge). */
+.bat-wing { transform-box: fill-box; }
+.bat-wing.wing-left {
+  transform-origin: 100% 50%;
+  animation: flap-left 0.45s ease-in-out infinite alternate;
 }
-/* On sacred nights her gaze burns brighter still. */
-body.sacred-night .kunti-eye {
-  filter: drop-shadow(0 0 9px rgba(255, 30, 30, 1)) drop-shadow(0 0 22px rgba(255, 0, 0, 0.75));
+.bat-wing.wing-right {
+  transform-origin: 0% 50%;
+  animation: flap-right 0.45s ease-in-out infinite alternate;
+}
+.bat-flight:nth-child(2) .bat-wing { animation-duration: 0.55s; }
+.bat-flight:nth-child(3) .bat-wing { animation-duration: 0.38s; }
+.bat-flight:nth-child(5) .bat-wing { animation-duration: 0.5s; }
+@keyframes flap-left {
+  from { transform: rotate(-24deg); }
+  to { transform: rotate(26deg); }
+}
+@keyframes flap-right {
+  from { transform: rotate(24deg); }
+  to { transform: rotate(-26deg); }
 }
 
-/* Ground fog across the whole bottom of the page — thickest by the
-   kuntilanak's feet on the left, thinner toward the middle, gathering
-   again by the pocong on the right. Sits behind the content. */
+/* ------------------------------------------------------------------ */
+/* Lightning — jagged bolts that flash at long, irregular intervals,   */
+/* with a faint full-page flash in step with the first bolt. Mostly    */
+/* invisible; a quick double flash, then dark again for ~10 seconds.  */
+/* ------------------------------------------------------------------ */
+.lightning, .storm-flash { display: none; }
+@media (min-width: 1180px) {
+  .lightning { display: block; }
+  .storm-flash { display: block; }
+}
+.lightning {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.bolt {
+  position: absolute;
+  top: -8px;
+  height: 190px;
+  width: auto;
+  opacity: 0;
+  filter: drop-shadow(0 0 10px rgba(190, 210, 255, 0.9)) drop-shadow(0 0 26px rgba(140, 170, 255, 0.5));
+}
+.bolt-1 { left: 16%; animation: bolt-strike 11s linear infinite; }
+.bolt-2 { right: 14%; height: 160px; animation: bolt-strike 14s linear infinite; animation-delay: -6s; }
+@keyframes bolt-strike {
+  0%, 1.5% { opacity: 0; }
+  2%, 3% { opacity: 1; }
+  3.5%, 5% { opacity: 0; }
+  5.5%, 6.5% { opacity: 0.9; }
+  7.5%, 100% { opacity: 0; }
+}
+
+/* Faint full-page flash, same 11s cycle as the first bolt. */
+.storm-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 0%, rgba(210, 225, 255, 0.9), rgba(160, 180, 255, 0.25) 60%, transparent 80%);
+  opacity: 0;
+  animation: storm-flash 11s linear infinite;
+}
+@keyframes storm-flash {
+  0%, 1.5% { opacity: 0; }
+  2%, 3% { opacity: 0.13; }
+  3.5%, 5% { opacity: 0; }
+  5.5%, 6.5% { opacity: 0.1; }
+  7.5%, 100% { opacity: 0; }
+}
+
+/* Ground fog across the whole bottom of the page — a low band,
+   thickest at the edges, thinner toward the middle. Sits behind
+   the content. */
 .ground-fog {
   position: fixed;
   left: 0;
@@ -418,10 +457,10 @@ body.sacred-night .kunti-eye {
   z-index: 0;
   pointer-events: none;
   background:
-    radial-gradient(ellipse 46% 95% at 10% 100%, rgba(170, 158, 210, 0.34), transparent 70%),
-    radial-gradient(ellipse 36% 85% at 38% 100%, rgba(150, 138, 195, 0.20), transparent 70%),
-    radial-gradient(ellipse 40% 85% at 64% 100%, rgba(140, 128, 185, 0.17), transparent 70%),
-    radial-gradient(ellipse 36% 95% at 90% 100%, rgba(160, 148, 200, 0.27), transparent 70%);
+    radial-gradient(ellipse 46% 95% at 8% 100%, rgba(170, 158, 210, 0.28), transparent 70%),
+    radial-gradient(ellipse 36% 85% at 38% 100%, rgba(150, 138, 195, 0.18), transparent 70%),
+    radial-gradient(ellipse 40% 85% at 64% 100%, rgba(140, 128, 185, 0.18), transparent 70%),
+    radial-gradient(ellipse 36% 95% at 92% 100%, rgba(160, 148, 200, 0.28), transparent 70%);
   filter: blur(7px);
   animation: fog-drift 16s ease-in-out infinite alternate;
 }
@@ -430,82 +469,13 @@ body.sacred-night .kunti-eye {
   to { transform: translateX(18px); opacity: 1; }
 }
 
-/* Tiny embers / fireflies rising around her. */
-.kunti-embers span {
-  position: absolute;
-  bottom: 8%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #ff7a2a;
-  box-shadow: 0 0 8px 2px rgba(255, 122, 42, 0.7);
-  opacity: 0;
-  animation: ember-rise 9s linear infinite;
-}
-.kunti-embers span:nth-child(1) { left: 40px; animation-delay: 0s; }
-.kunti-embers span:nth-child(2) { left: 90px; animation-delay: 1.5s; animation-duration: 11s; }
-.kunti-embers span:nth-child(3) { left: 140px; animation-delay: 3s; width: 3px; height: 3px; }
-.kunti-embers span:nth-child(4) { left: 180px; animation-delay: 4.5s; animation-duration: 10s; }
-.kunti-embers span:nth-child(5) { left: 60px; animation-delay: 6s; width: 3px; height: 3px; }
-.kunti-embers span:nth-child(6) { left: 210px; animation-delay: 7.5s; animation-duration: 12s; }
 @keyframes ember-rise {
   0% { transform: translateY(0); opacity: 0; }
   15% { opacity: 0.9; }
   100% { transform: translateY(-190px) translateX(12px); opacity: 0; }
 }
 
-/* ------------------------------------------------------------------ */
-/* The pocong on the right — the kuntilanak's quiet counterpart.       */
-/* Shrouded burial cloth, tied at head and feet, hopping gently.      */
-/* Smaller and dimmer than her: she stays the star.                   */
-/* ------------------------------------------------------------------ */
-.pocong {
-  display: none;
-  position: fixed;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 250px;
-  z-index: 0;
-  pointer-events: none;
-}
-@media (min-width: 1180px) {
-  .pocong { display: block; }
-}
-.pocong-wrap {
-  position: absolute;
-  right: 14px;
-  top: 50%;
-  margin-top: -170px; /* half of the 340px-tall figure */
-}
-.pocong-svg {
-  display: block;
-  animation: pocong-hop 5s ease-in-out infinite;
-}
-@keyframes pocong-hop {
-  0%, 76% { transform: translateY(0) rotate(0deg); }
-  82% { transform: translateY(-16px) rotate(1.2deg); }
-  88%, 100% { transform: translateY(0) rotate(0deg); }
-}
-
-/* His eyes: pale green-white, steady and dim — no flicker, just a
-   slow breathing glow. On sacred nights they burn a little brighter. */
-.pocong-eye {
-  filter: drop-shadow(0 0 5px rgba(190, 235, 175, 0.7)) drop-shadow(0 0 12px rgba(170, 220, 160, 0.35));
-}
-.pocong-eyes {
-  animation: pocong-gaze 4s ease-in-out infinite alternate;
-}
-@keyframes pocong-gaze {
-  from { opacity: 0.75; }
-  to { opacity: 1; }
-}
-body.sacred-night .pocong-eye {
-  filter: drop-shadow(0 0 8px rgba(190, 235, 175, 0.9)) drop-shadow(0 0 18px rgba(170, 220, 160, 0.55));
-}
-
-/* Embers drifting across the full width of the night — a few on the
-   right side too, near the pocong. Same rise as the kuntilanak's. */
+/* Embers drifting across the full width of the night. */
 .sky-embers {
   position: fixed;
   inset: 0;
@@ -535,8 +505,10 @@ body.sacred-night .pocong-eye {
 .sky-embers span:nth-child(10) { left: 94%; animation-delay: 9s; animation-duration: 12s; }
 
 @media (prefers-reduced-motion: reduce) {
-  .kunti, .kunti-hair, .kunti-eyes, .kunti-embers span,
-  .pocong-svg, .pocong-eyes, .ground-fog, .sky-embers span {
+  .bats, .lightning, .storm-flash {
+    display: none !important;
+  }
+  .ground-fog, .sky-embers span {
     animation: none !important;
   }
 }

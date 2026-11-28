@@ -158,9 +158,7 @@
     askBtn.textContent = "Consulting the spirits…";
     // Light the incense while the fortune loads — pure ceremony, never
     // blocks the request: any failure below still hides the ritual.
-    // Her eyes flare too (class removed in finally, same guarantee).
     setRitual(true);
-    document.body.classList.add("kunti-alert");
     askCard.classList.add("lit");
     try {
       const f = await api("/api/ask", {
@@ -178,7 +176,6 @@
       askBtn.disabled = false;
       askBtn.textContent = "Ask Mbah";
       askCard.classList.remove("lit");
-      document.body.classList.remove("kunti-alert");
       setRitual(incenseLit);
     }
   }
@@ -212,6 +209,18 @@
     }
   });
 
+  // Bats fly on CSS alone; on load, jitter each bat's pace a little so
+  // they never move in lockstep. Purely cosmetic — if this fails, the
+  // CSS defaults still fly them.
+  function scatterBats() {
+    document.querySelectorAll(".bat-flight").forEach((bat) => {
+      const duration = 13 + Math.random() * 13; // 13–26s
+      bat.style.animationDuration = duration.toFixed(1) + "s";
+      bat.style.animationDelay = (-Math.random() * duration).toFixed(1) + "s";
+    });
+  }
+
+  scatterBats();
   loadBoard();
   loadPasaran();
 })();

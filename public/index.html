@@ -8,84 +8,28 @@
 <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <!-- The kuntilanak watches from the left — pure inline SVG + CSS, no
-       images. Decorative only: pointer-events none, hidden on narrow
-       screens so she can never cover the ask form. Bigger now: 1.5x at
-       wide viewports, stepped down where the form needs the room. -->
-  <div class="kuntilanak" aria-hidden="true">
-    <div class="kunti-embers"><span></span><span></span><span></span><span></span><span></span><span></span></div>
-    <div class="kunti-wrap">
-      <svg class="kunti" viewBox="0 0 200 360" width="285" height="513">
-        <defs>
-          <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#efeaf6" stop-opacity="0.95"/>
-            <stop offset="0.7" stop-color="#ddd6ea" stop-opacity="0.55"/>
-            <stop offset="1" stop-color="#ddd6ea" stop-opacity="0"/>
-          </linearGradient>
-          <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#ff2020" stop-opacity="0.85"/>
-            <stop offset="0.5" stop-color="#ff2020" stop-opacity="0.25"/>
-            <stop offset="1" stop-color="#ff2020" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <!-- long white dress, no feet — she hovers -->
-        <path d="M100 118 C80 118 66 126 62 140 C56 168 54 210 48 258 C45 286 40 312 34 340 C32 350 40 354 48 348 C60 340 66 344 76 348 C86 352 94 346 100 350 C106 346 114 352 124 348 C134 344 140 340 152 348 C160 354 168 350 166 340 C160 312 155 286 152 258 C146 210 144 168 138 140 C134 126 120 118 100 118 Z" fill="url(#dressGrad)"/>
-        <!-- thin pale arms hanging at her sides -->
-        <path d="M64 138 C58 170 56 200 54 226 C53 234 60 236 62 228 C66 200 68 170 72 146 Z" fill="#d8d2e2" opacity="0.85"/>
-        <path d="M136 138 C142 170 144 200 146 226 C147 234 140 236 138 228 C134 200 132 170 128 146 Z" fill="#d8d2e2" opacity="0.85"/>
-        <!-- hair: back mass + front strands, swaying -->
-        <g class="kunti-hair">
-          <path d="M100 6 C60 6 44 38 44 82 C44 130 40 190 34 240 C33 252 42 256 46 244 C52 210 56 170 58 140 L142 140 C144 170 148 210 154 244 C158 256 167 252 166 240 C160 190 156 130 156 82 C156 38 140 6 100 6 Z" fill="#0b0b14"/>
-          <path d="M78 30 C66 40 62 70 64 110 C65 140 62 170 58 195 C57 205 66 208 68 198 C72 170 74 140 74 110 C74 80 76 55 82 38 Z" fill="#0b0b14"/>
-          <path d="M122 30 C134 40 138 70 136 110 C135 140 138 170 142 195 C143 205 134 208 132 198 C128 170 126 140 126 110 C126 80 124 55 118 38 Z" fill="#0b0b14"/>
-        </g>
-        <!-- pale face sliver between the hair -->
-        <ellipse cx="100" cy="76" rx="24" ry="30" fill="#ddd6c9"/>
-        <!-- glowing red eyes: halo + two eyes, flickering as one group -->
-        <g class="kunti-eyes">
-          <ellipse cx="100" cy="76" rx="26" ry="9" fill="url(#eyeGlow)"/>
-          <ellipse class="kunti-eye" cx="89" cy="76" rx="4.6" ry="3.2" fill="#ff2020"/>
-          <ellipse class="kunti-eye" cx="111" cy="76" rx="4.6" ry="3.2" fill="#ff2020"/>
-        </g>
-      </svg>
-    </div>
+  <!-- Bats crossing the night — pure inline SVG + CSS, no images.
+       Decorative only: pointer-events none, hidden on narrow screens
+       so they can never cover the ask form. Each bat flies its own
+       path at its own pace; a tiny script on load jitters the timing
+       a little more. -->
+  <div class="bats" aria-hidden="true">
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
+    <div class="bat-flight"><svg class="bat" viewBox="0 0 120 48" aria-hidden="true"><path class="bat-wing wing-left" d="M56 22 C46 10 28 6 12 12 C20 15 22 19 18 23 C24 22 26 26 22 30 C30 28 34 32 34 36 C42 28 50 26 56 26 Z" fill="#0d0a14"/><path class="bat-wing wing-right" d="M64 22 C74 10 92 6 108 12 C100 15 98 19 102 23 C96 22 94 26 98 30 C90 28 86 32 86 36 C78 28 70 26 64 26 Z" fill="#0d0a14"/><ellipse cx="60" cy="25" rx="6" ry="11" fill="#0d0a14"/><path d="M54 16 L57 8 L60 15 L63 8 L66 16 Z" fill="#0d0a14"/></svg></div>
   </div>
-  <!-- The pocong hops on the right — her quiet counterpart. Same rules:
-       inline SVG + CSS only, pointer-events none, wide screens only. -->
-  <div class="pocong" aria-hidden="true">
-    <div class="pocong-wrap">
-      <svg class="pocong-svg" viewBox="0 0 200 340" width="200" height="340">
-        <defs>
-          <linearGradient id="pocongGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#f4efe2" stop-opacity="0.96"/>
-            <stop offset="0.75" stop-color="#ddd5c2" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#c9c0ab" stop-opacity="0.85"/>
-          </linearGradient>
-        </defs>
-        <!-- shrouded body, tied above the head and at the feet -->
-        <path d="M100 30 C72 30 60 52 58 84 C56 122 52 180 54 232 C55 270 60 298 66 312 L134 312 C140 298 145 270 146 232 C148 180 144 122 142 84 C140 52 128 30 100 30 Z" fill="url(#pocongGrad)"/>
-        <!-- cloth folds -->
-        <path d="M78 120 C74 170 74 230 78 290" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.45"/>
-        <path d="M122 120 C126 170 126 230 122 290" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.45"/>
-        <path d="M100 150 C98 200 98 250 100 296" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.3"/>
-        <!-- head knot (tie above the head) -->
-        <ellipse cx="100" cy="26" rx="10" ry="8" fill="#e9e2cf"/>
-        <path d="M92 24 C96 20 104 20 108 24" fill="none" stroke="#b3a98f" stroke-width="2"/>
-        <!-- dark face gap -->
-        <ellipse cx="100" cy="76" rx="21" ry="15" fill="#14101c"/>
-        <!-- pale green-white eyes, steady and dim -->
-        <g class="pocong-eyes">
-          <ellipse class="pocong-eye" cx="91" cy="75" rx="3.6" ry="2.8" fill="#d7f0d0"/>
-          <ellipse class="pocong-eye" cx="109" cy="75" rx="3.6" ry="2.8" fill="#d7f0d0"/>
-        </g>
-        <!-- foot tie: cinched band + knot -->
-        <path d="M64 296 C82 304 118 304 136 296 L134 310 C116 318 84 318 66 310 Z" fill="#d8d0bc"/>
-        <ellipse cx="100" cy="313" rx="8" ry="6" fill="#cfc7b0"/>
-      </svg>
-    </div>
+  <!-- Lightning — jagged bolts that flash at long, irregular
+       intervals, with a faint full-page flash in step. -->
+  <div class="lightning" aria-hidden="true">
+    <svg class="bolt bolt-1" viewBox="0 0 60 180" aria-hidden="true"><polyline points="34,0 20,52 32,54 14,102 28,104 10,180" fill="none" stroke="#e8f0ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
+    <svg class="bolt bolt-2" viewBox="0 0 60 180" aria-hidden="true"><polyline points="28,0 40,48 26,52 44,96 30,100 42,180" fill="none" stroke="#e8f0ff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg>
   </div>
-  <!-- Ground fog across the whole bottom of the page, thicker by the
-       spirits' feet. CSS gradients only, never clickable. -->
+  <div class="storm-flash" aria-hidden="true"></div>
+  <!-- Ground fog across the whole bottom of the page — a low band,
+       thickest at the edges. CSS gradients only, never clickable. -->
   <div class="ground-fog" aria-hidden="true"></div>
   <!-- Embers drifting across the full width of the night. -->
   <div class="sky-embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>

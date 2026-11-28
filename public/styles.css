@@ -26,6 +26,8 @@ body {
 a { color: var(--gold); }
 
 .shell {
+  position: relative;
+  z-index: 1;
   max-width: 760px;
   margin: 0 auto;
   padding: 28px 18px 48px;
@@ -336,15 +338,29 @@ body.friday-kliwon .sacred-banner {
 @media (min-width: 1180px) {
   .kuntilanak { display: block; }
 }
+/* Room to be imposing: at very wide viewports she grows to 1.5x
+   (285px) and her container widens; in the 1180-1399px band she stays
+   at 210px so she never crowds the ask form. */
+@media (min-width: 1400px) {
+  .kuntilanak { width: 340px; }
+}
 .kunti-wrap {
   position: absolute;
   left: 14px;
   top: 50%;
-  margin-top: -171px; /* half of the 342px-tall figure */
+  margin-top: -189px; /* half of the 378px-tall figure */
+}
+@media (min-width: 1400px) {
+  .kunti-wrap { margin-top: -256px; /* half of the 513px-tall figure */ }
 }
 .kunti {
   display: block;
+  width: 210px;
+  height: auto;
   animation: kunti-float 6s ease-in-out infinite alternate;
+}
+@media (min-width: 1400px) {
+  .kunti { width: 285px; }
 }
 @keyframes kunti-float {
   from { transform: translateY(-8px); }
@@ -390,22 +406,28 @@ body.sacred-night .kunti-eye {
   filter: drop-shadow(0 0 9px rgba(255, 30, 30, 1)) drop-shadow(0 0 22px rgba(255, 0, 0, 0.75));
 }
 
-/* Ground fog drifting around her feet (she has none). */
-.kunti-fog {
-  position: absolute;
-  left: -30px;
-  bottom: 4%;
-  width: 320px;
-  height: 130px;
+/* Ground fog across the whole bottom of the page — thickest by the
+   kuntilanak's feet on the left, thinner toward the middle, gathering
+   again by the pocong on the right. Sits behind the content. */
+.ground-fog {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 170px;
+  z-index: 0;
+  pointer-events: none;
   background:
-    radial-gradient(ellipse at 30% 70%, rgba(160, 150, 200, 0.28), transparent 65%),
-    radial-gradient(ellipse at 70% 80%, rgba(120, 110, 170, 0.22), transparent 60%);
-  filter: blur(6px);
-  animation: fog-drift 14s ease-in-out infinite alternate;
+    radial-gradient(ellipse 46% 95% at 10% 100%, rgba(170, 158, 210, 0.34), transparent 70%),
+    radial-gradient(ellipse 36% 85% at 38% 100%, rgba(150, 138, 195, 0.20), transparent 70%),
+    radial-gradient(ellipse 40% 85% at 64% 100%, rgba(140, 128, 185, 0.17), transparent 70%),
+    radial-gradient(ellipse 36% 95% at 90% 100%, rgba(160, 148, 200, 0.27), transparent 70%);
+  filter: blur(7px);
+  animation: fog-drift 16s ease-in-out infinite alternate;
 }
 @keyframes fog-drift {
-  from { transform: translateX(-14px); opacity: 0.7; }
-  to { transform: translateX(16px); opacity: 1; }
+  from { transform: translateX(-18px); opacity: 0.7; }
+  to { transform: translateX(18px); opacity: 1; }
 }
 
 /* Tiny embers / fireflies rising around her. */
@@ -432,8 +454,89 @@ body.sacred-night .kunti-eye {
   100% { transform: translateY(-190px) translateX(12px); opacity: 0; }
 }
 
+/* ------------------------------------------------------------------ */
+/* The pocong on the right — the kuntilanak's quiet counterpart.       */
+/* Shrouded burial cloth, tied at head and feet, hopping gently.      */
+/* Smaller and dimmer than her: she stays the star.                   */
+/* ------------------------------------------------------------------ */
+.pocong {
+  display: none;
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: 250px;
+  z-index: 0;
+  pointer-events: none;
+}
+@media (min-width: 1180px) {
+  .pocong { display: block; }
+}
+.pocong-wrap {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  margin-top: -170px; /* half of the 340px-tall figure */
+}
+.pocong-svg {
+  display: block;
+  animation: pocong-hop 5s ease-in-out infinite;
+}
+@keyframes pocong-hop {
+  0%, 76% { transform: translateY(0) rotate(0deg); }
+  82% { transform: translateY(-16px) rotate(1.2deg); }
+  88%, 100% { transform: translateY(0) rotate(0deg); }
+}
+
+/* His eyes: pale green-white, steady and dim — no flicker, just a
+   slow breathing glow. On sacred nights they burn a little brighter. */
+.pocong-eye {
+  filter: drop-shadow(0 0 5px rgba(190, 235, 175, 0.7)) drop-shadow(0 0 12px rgba(170, 220, 160, 0.35));
+}
+.pocong-eyes {
+  animation: pocong-gaze 4s ease-in-out infinite alternate;
+}
+@keyframes pocong-gaze {
+  from { opacity: 0.75; }
+  to { opacity: 1; }
+}
+body.sacred-night .pocong-eye {
+  filter: drop-shadow(0 0 8px rgba(190, 235, 175, 0.9)) drop-shadow(0 0 18px rgba(170, 220, 160, 0.55));
+}
+
+/* Embers drifting across the full width of the night — a few on the
+   right side too, near the pocong. Same rise as the kuntilanak's. */
+.sky-embers {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.sky-embers span {
+  position: absolute;
+  bottom: 5%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ff7a2a;
+  box-shadow: 0 0 8px 2px rgba(255, 122, 42, 0.7);
+  opacity: 0;
+  animation: ember-rise 10s linear infinite;
+}
+.sky-embers span:nth-child(1) { left: 6%; animation-delay: 0s; }
+.sky-embers span:nth-child(2) { left: 16%; animation-delay: 2s; animation-duration: 12s; }
+.sky-embers span:nth-child(3) { left: 28%; animation-delay: 4s; width: 3px; height: 3px; }
+.sky-embers span:nth-child(4) { left: 40%; animation-delay: 1s; animation-duration: 11s; }
+.sky-embers span:nth-child(5) { left: 52%; animation-delay: 6s; width: 3px; height: 3px; }
+.sky-embers span:nth-child(6) { left: 61%; animation-delay: 3s; animation-duration: 13s; }
+.sky-embers span:nth-child(7) { left: 70%; animation-delay: 8s; }
+.sky-embers span:nth-child(8) { left: 79%; animation-delay: 5s; animation-duration: 11s; width: 3px; height: 3px; }
+.sky-embers span:nth-child(9) { left: 87%; animation-delay: 7s; }
+.sky-embers span:nth-child(10) { left: 94%; animation-delay: 9s; animation-duration: 12s; }
+
 @media (prefers-reduced-motion: reduce) {
-  .kunti, .kunti-hair, .kunti-eyes, .kunti-fog, .kunti-embers span {
+  .kunti, .kunti-hair, .kunti-eyes, .kunti-embers span,
+  .pocong-svg, .pocong-eyes, .ground-fog, .sky-embers span {
     animation: none !important;
   }
 }

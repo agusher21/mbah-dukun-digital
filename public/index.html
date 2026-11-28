@@ -10,12 +10,12 @@
 <body>
   <!-- The kuntilanak watches from the left — pure inline SVG + CSS, no
        images. Decorative only: pointer-events none, hidden on narrow
-       screens so she can never cover the ask form. -->
+       screens so she can never cover the ask form. Bigger now: 1.5x at
+       wide viewports, stepped down where the form needs the room. -->
   <div class="kuntilanak" aria-hidden="true">
-    <div class="kunti-fog"></div>
     <div class="kunti-embers"><span></span><span></span><span></span><span></span><span></span><span></span></div>
     <div class="kunti-wrap">
-      <svg class="kunti" viewBox="0 0 200 360" width="190" height="342">
+      <svg class="kunti" viewBox="0 0 200 360" width="285" height="513">
         <defs>
           <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stop-color="#efeaf6" stop-opacity="0.95"/>
@@ -50,6 +50,45 @@
       </svg>
     </div>
   </div>
+  <!-- The pocong hops on the right — her quiet counterpart. Same rules:
+       inline SVG + CSS only, pointer-events none, wide screens only. -->
+  <div class="pocong" aria-hidden="true">
+    <div class="pocong-wrap">
+      <svg class="pocong-svg" viewBox="0 0 200 340" width="200" height="340">
+        <defs>
+          <linearGradient id="pocongGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f4efe2" stop-opacity="0.96"/>
+            <stop offset="0.75" stop-color="#ddd5c2" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#c9c0ab" stop-opacity="0.85"/>
+          </linearGradient>
+        </defs>
+        <!-- shrouded body, tied above the head and at the feet -->
+        <path d="M100 30 C72 30 60 52 58 84 C56 122 52 180 54 232 C55 270 60 298 66 312 L134 312 C140 298 145 270 146 232 C148 180 144 122 142 84 C140 52 128 30 100 30 Z" fill="url(#pocongGrad)"/>
+        <!-- cloth folds -->
+        <path d="M78 120 C74 170 74 230 78 290" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.45"/>
+        <path d="M122 120 C126 170 126 230 122 290" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.45"/>
+        <path d="M100 150 C98 200 98 250 100 296" fill="none" stroke="#b3a98f" stroke-width="2" opacity="0.3"/>
+        <!-- head knot (tie above the head) -->
+        <ellipse cx="100" cy="26" rx="10" ry="8" fill="#e9e2cf"/>
+        <path d="M92 24 C96 20 104 20 108 24" fill="none" stroke="#b3a98f" stroke-width="2"/>
+        <!-- dark face gap -->
+        <ellipse cx="100" cy="76" rx="21" ry="15" fill="#14101c"/>
+        <!-- pale green-white eyes, steady and dim -->
+        <g class="pocong-eyes">
+          <ellipse class="pocong-eye" cx="91" cy="75" rx="3.6" ry="2.8" fill="#d7f0d0"/>
+          <ellipse class="pocong-eye" cx="109" cy="75" rx="3.6" ry="2.8" fill="#d7f0d0"/>
+        </g>
+        <!-- foot tie: cinched band + knot -->
+        <path d="M64 296 C82 304 118 304 136 296 L134 310 C116 318 84 318 66 310 Z" fill="#d8d0bc"/>
+        <ellipse cx="100" cy="313" rx="8" ry="6" fill="#cfc7b0"/>
+      </svg>
+    </div>
+  </div>
+  <!-- Ground fog across the whole bottom of the page, thicker by the
+       spirits' feet. CSS gradients only, never clickable. -->
+  <div class="ground-fog" aria-hidden="true"></div>
+  <!-- Embers drifting across the full width of the night. -->
+  <div class="sky-embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
   <main class="shell">
     <header class="hero">
       <div class="moon" aria-hidden="true">
